@@ -67,7 +67,9 @@ def seed_demo_data(storage: Storage, count: int = 50) -> None:
                 max_tokens=256,
                 temperature=0.7,
                 prompt="[demo data] " + rng.choice(DEMO_PROMPTS),
-                response="[demo data] synthetic row" if not failed else "[server_error] demo failure",
+                response=(
+                    "[demo data] synthetic row" if not failed else "[server_error] demo failure"
+                ),
             )
         )
 
