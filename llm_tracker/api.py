@@ -16,14 +16,14 @@ from pydantic import BaseModel, Field
 from llm_tracker.config import Settings, get_settings
 from llm_tracker.models import CompletionRequest, RequestRecord, iso_hours_ago
 from llm_tracker.pricing import PricingTable
-from llm_tracker.providers import default_model
+from llm_tracker.providers import default_model, get_provider
 from llm_tracker.stats import summarize
 from llm_tracker.storage import Storage
 from llm_tracker.tracker import LLMTracker
 
 
 class CompletionIn(BaseModel):
-    provider: Literal["groq", "openai"]
+    provider: Literal["gemini", "groq", "openai", "anthropic"] = "gemini"
     model: str | None = Field(default=None, max_length=100)
     prompt: str = Field(min_length=1, max_length=4000)
     max_tokens: int = Field(default=256, ge=1, le=4096)
@@ -79,10 +79,15 @@ def _metrics(record: RequestRecord) -> dict:
     }
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, provider_factory=get_provider) -> FastAPI:
     settings = settings or get_settings()
     storage = Storage(settings.db_path)
-    tracker = LLMTracker(storage, PricingTable.load(settings.pricing_file), settings)
+    tracker = LLMTracker(
+        storage,
+        PricingTable.load(settings.pricing_file),
+        settings,
+        provider_factory=provider_factory,
+    )
     limiter = SlidingWindowLimiter(settings.api_rate_limit_per_minute)
 
     app = FastAPI(

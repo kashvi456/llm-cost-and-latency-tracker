@@ -9,12 +9,13 @@ from llm_tracker.providers.base import LLMProvider
 BASE_URLS: dict[str, str] = {
     "groq": "https://api.groq.com/openai/v1",
     "openai": "https://api.openai.com/v1",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
 }
 
-# Starting-point models. Check each provider's docs for the current model list.
 DEFAULT_MODELS: dict[str, str] = {
     "groq": "llama-3.1-8b-instant",
     "openai": "gpt-4o-mini",
+    "gemini": "gemini-2.5-flash",
 }
 
 
