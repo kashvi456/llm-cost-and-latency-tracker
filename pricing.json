@@ -1,0 +1,15 @@
+{
+  "_comment": "USD per 1M tokens. Illustrative values: verify each rate against the provider's pricing page before relying on cost figures. Rates for 'mock' exist only so demo cost numbers appear.",
+  "last_verified": "UNVERIFIED: update before use",
+  "providers": {
+    "mock": {
+      "mock-small": { "input_per_mtok": 0.10, "output_per_mtok": 0.30 }
+    },
+    "groq": {
+      "llama-3.1-8b-instant": { "input_per_mtok": 0.05, "output_per_mtok": 0.08 }
+    },
+    "openai": {
+      "gpt-4o-mini": { "input_per_mtok": 0.15, "output_per_mtok": 0.60, "cached_input_per_mtok": 0.075 }
+    }
+  }
+}
