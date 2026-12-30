@@ -15,7 +15,7 @@ BASE_URLS: dict[str, str] = {
 DEFAULT_MODELS: dict[str, str] = {
     "groq": "llama-3.1-8b-instant",
     "openai": "gpt-4o-mini",
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.5-flash-lite",
 }
 
 
