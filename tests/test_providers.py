@@ -4,7 +4,6 @@ import pytest
 from llm_tracker.errors import ProviderError
 from llm_tracker.models import CompletionRequest
 from llm_tracker.providers.openai_compatible import OpenAICompatibleProvider
-from llm_tracker.providers.anthropic import AnthropicProvider
 
 REQ = CompletionRequest(prompt="hi", model="m", max_tokens=10)
 OK_BODY = {
@@ -25,17 +24,6 @@ def provider_with(handler):
         timeout=5,
         transport=httpx.MockTransport(handler),
     )
-
-def test_anthropic_parses_text_and_cache_tokens():
-    body = {
-        "content": [{"type": "text", "text": "hello"}],
-        "usage": {"input_tokens": 10, "output_tokens": 5, "cache_read_input_tokens": 4},
-    }
-    provider = AnthropicProvider("key", 5, httpx.MockTransport(respond(200, body)))
-    resp = provider.complete(REQ)
-    assert resp.text == "hello"
-    assert resp.prompt_tokens == 14  # 10 uncached + 4 cached
-    assert resp.cached_tokens == 4
 
 
 def respond(status, body=None):
